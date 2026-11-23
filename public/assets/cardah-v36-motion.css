@@ -1,0 +1,40 @@
+
+/* CARDAH V36 — editorial motion refinement. Progressive enhancement only. */
+:root { --v36-ease: cubic-bezier(.22,1,.36,1); }
+html { scroll-behavior:smooth; }
+body { -webkit-font-smoothing:antialiased; }
+a, button, input, textarea, select { -webkit-tap-highlight-color:transparent; }
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+ outline:2px solid #d8bea2; outline-offset:4px;
+}
+#v36-scroll-progress { position:fixed;left:0;top:0;height:2px;width:100%;z-index:99999;pointer-events:none;
+ transform:scaleX(0);transform-origin:left center;background:#cbb096;opacity:.92; }
+.header { transition:background-color .4s ease,box-shadow .4s ease,border-color .4s ease; }
+.header.v36-scrolled { background-color:rgba(18,20,18,.88);box-shadow:0 8px 30px rgba(0,0,0,.16); }
+.header-actions a,.header-actions button,.hero a,.service-row a {
+ transition:transform .35s var(--v36-ease),background-color .3s ease,border-color .3s ease,color .3s ease;
+}
+@media(hover:hover) and (pointer:fine){
+ .header-actions a:hover,.hero a:hover { transform:translateY(-2px); }
+ .project-feature img { transition:transform .85s var(--v36-ease); }
+ .project-feature:hover img { transform:scale(1.035); }
+ .service-row { transition:background-color .35s ease,padding-left .4s var(--v36-ease); }
+ .service-row:hover { padding-left:clamp(8px,1.5vw,22px); }
+}
+.v36-enter { opacity:0!important;transform:translate3d(0,26px,0)!important;
+ transition:opacity .8s var(--v36-ease),transform .9s var(--v36-ease)!important;
+ transition-delay:var(--v36-delay,0ms)!important; }
+.v36-enter.v36-visible { opacity:1!important;transform:translate3d(0,0,0)!important; }
+.hero-content.v36-hero-enter { animation:v36-hero-reveal .95s var(--v36-ease) both; }
+@keyframes v36-hero-reveal {from{opacity:.4;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:767px){
+ .v36-enter { transform:translate3d(0,12px,0)!important;transition-duration:.55s!important; }
+ .service-row:hover {padding-left:0;}
+}
+@media(prefers-reduced-motion:reduce){
+ html {scroll-behavior:auto!important}
+ *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;
+ transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .v36-enter {opacity:1!important;transform:none!important}
+ #v36-scroll-progress {display:none}
+}

@@ -1,0 +1,1 @@
+V28: Hard-bounded logo sizing for mobile, tablet, desktop and landscape; inline critical header CSS to avoid oversized first paint; cache-busted corporate stylesheet. Existing 12 projects and design retained. Verify on live devices after upload.

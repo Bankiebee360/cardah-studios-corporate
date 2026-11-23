@@ -1,0 +1,1 @@
+Corporate concept preview based on original V18. All 12 project pages and assets retained. New studio.html and services.html. Homepage copy and nav revised. Contact form and deployment not yet validated; review before launch.

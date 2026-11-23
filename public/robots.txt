@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cardah-studios-corporate.boluafolabi360.workers.dev/sitemap.xml
