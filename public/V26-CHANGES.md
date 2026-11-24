@@ -1,0 +1,1 @@
+CARDAH STUDIOS V26 — All visible decorative arrow and emoji-style characters removed from HTML and JavaScript, including project pages, floating start-project buttons and immersive gallery controls. V25 visual design, official logo, motion effects and all project assets preserved. Close controls now display the word Close.

@@ -1,0 +1,27 @@
+/* V35: focused corporate homepage header refinement. Keeps existing identity, navigation and hero imagery. */
+@media (min-width: 721px) {
+  body.home-v35 .header { height: 96px !important; padding-block: 8px !important; background: linear-gradient(180deg,rgba(10,13,11,.76),rgba(10,13,11,.23)) !important; }
+  body.home-v35 .header .brand { flex-basis: 150px !important; width:150px !important; max-width:150px !important; height:76px !important; max-height:76px !important; }
+  body.home-v35 .header .brand img.brand-logo { width:150px !important; max-width:150px !important; height:76px !important; max-height:76px !important; }
+  body.home-v35 .header .header-cta, body.home-v35 .header .menu.menu-button { min-height:46px !important; }
+}
+/* The previous eyebrow was colliding with the header border at desktop sizes.
+   The disciplines remain in the brand identity and services section. */
+body.home-v35 .hero-content > .kicker { display:none !important; }
+body.home-v35 .header .header-actions { align-items:center !important; }
+body.home-v35 .hero-content { isolation:isolate; }
+@media (max-width:720px) {
+ body.home-v35 .header { height:80px !important; padding-block:6px !important; }
+ body.home-v35 .header .brand { flex-basis:116px !important; width:116px !important; max-width:116px !important; height:65px !important; max-height:65px !important; }
+ body.home-v35 .header .brand img.brand-logo { width:116px !important; max-width:116px !important; height:65px !important; max-height:65px !important; }
+ body.home-v35 .header .nav { max-height:calc(100dvh - 80px) !important; }
+ body.home-v35 .hero-content { padding-top:140px !important; }
+}
+@media (max-width:370px) {
+ body.home-v35 .header .brand { flex-basis:102px !important; width:102px !important; max-width:102px !important; }
+ body.home-v35 .header .brand img.brand-logo { width:102px !important; max-width:102px !important; }
+}
+@media (orientation:landscape) and (max-height:540px) {
+ body.home-v35 .header { height:70px !important; }
+ body.home-v35 .hero-content { padding-top:130px !important; }
+}
