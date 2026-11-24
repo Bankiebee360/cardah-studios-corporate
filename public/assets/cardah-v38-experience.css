@@ -1,0 +1,7 @@
+/* Editorial refinements */
+.nav.open{animation:cs38-menu .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes cs38-menu{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.feature-img{position:relative;overflow:hidden;isolation:isolate}
+.feature-img::after{content:"";position:absolute;inset:12px;border:1px solid rgba(235,220,201,.65);pointer-events:none;opacity:0;transition:opacity .45s ease}
+@media(hover:hover) and (pointer:fine){.feature-img:hover::after,.feature-img:focus-visible::after{opacity:1}.feature-img img{transition:transform .8s cubic-bezier(.22,1,.36,1)}.feature-img:hover img{transform:scale(1.035)}.service-row:hover .service-accent{transform:scaleX(1.25)}.service-accent{transition:transform .35s ease}.nav a:not(.nav-cta){transition:padding-left .25s ease,color .25s ease}.nav a:not(.nav-cta):hover{padding-left:8px!important}.button:hover{filter:brightness(1.08)}}
+@media(prefers-reduced-motion:reduce){.nav.open{animation:none!important}.feature-img img,.feature-img::after,.service-accent,.nav a{transition:none!important}}
