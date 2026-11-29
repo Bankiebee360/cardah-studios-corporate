@@ -118,3 +118,69 @@ test('the signed CRM request rejects redirects before forwarding to Apps Script'
  assert.equal(response.status,503);
  assert.equal(stub.mock.callCount(),1);
 });
+
+const reviewProperties={
+ ENQUIRY_REVIEW_MODE:'true',ENQUIRY_REVIEW_RECIPIENT:payload.email,
+ REVIEW_CALENDAR_ID:'review-calendar',REVIEW_SPREADSHEET_ID:'review-sheet'
+};
+
+test('Apps Script review sends only to the review inbox and schedules only on the review calendar',()=>{
+ const app=appsScriptFixture(reviewProperties);
+ const signed={secret:app.sharedSecret};
+ assert.equal(app.submit({...signed,review_probe:true,review_recipient:'wrong@example.invalid'}).ok,false);
+ assert.deepEqual(app.submit({...signed,review_probe:true,review_recipient:payload.email}),{ok:true,review_mode:true});
+ assert.equal(app.submit({...payload,...signed}).ok,false);
+ assert.equal(app.submit({...payload,...signed,email:'wrong@example.invalid',review_enquiry:true}).ok,false);
+ assert.equal(app.rows.length,1);
+ assert.equal(app.emails.length,0);
+ assert.equal(app.submit({...payload,...signed,crm_reference:randomUUID(),review_enquiry:true}).ok,true);
+ app.processAppointments();
+ assert.equal(app.calendar.length,0);
+ app.rows[1][11]='APPROVED';
+ app.processAppointments();
+ assert.equal(app.calendar.length,1);
+ assert.equal(app.calendar[0].calendarId,'review-calendar');
+ assert.equal(app.calendar[0].details.guests,payload.email);
+ assert.equal(app.emails.length,4);
+ assert.ok(app.emails.every(mail=>mail.to===payload.email));
+ assert.ok(app.openedSheets.every(id=>id==='review-sheet'));
+});
+
+test('Apps Script refuses review mode with a default calendar or the production sheet',()=>{
+ const unsafeConfigurations=[
+  {...reviewProperties,REVIEW_CALENDAR_ID:'primary-calendar'},
+  {...reviewProperties,REVIEW_SPREADSHEET_ID:'fixture-sheet'}
+ ];
+ for(const properties of unsafeConfigurations){
+  const app=appsScriptFixture(properties);
+  const probe=app.submit({secret:app.sharedSecret,review_probe:true,review_recipient:payload.email});
+  assert.equal(probe.ok,false);
+  assert.equal(app.openedSheets.length,0);
+  assert.equal(app.emails.length,0);
+ }
+ const prod=appsScriptFixture();
+ assert.equal(prod.submit({...payload,secret:prod.sharedSecret,review_enquiry:true}).ok,false);
+ assert.equal(prod.emails.length,0);
+});
+
+test('a review Worker rejects other recipients and stops before CMS when Apps Script is in legacy mode',async(t)=>{
+ const legacy='https://legacy.example.invalid/exec';
+ const env={
+  GAS_WEBAPP_URL:legacy,CARDAH_SHARED_SECRET:'synthetic-secret',
+  CMS_ENQUIRY_ENABLED:'true',ENQUIRY_REVIEW_MODE:'true',ENQUIRY_REVIEW_RECIPIENT:payload.email
+ };
+ const send=email=>worker.fetch(new Request('https://review.example.invalid/api/enquiry',{
+  method:'POST',headers:{'Idempotency-Key':randomUUID()},body:JSON.stringify({...payload,email})
+ }),env);
+ const stub=t.mock.method(globalThis,'fetch',async(address,options)=>{
+  assert.equal(address,legacy);
+  assert.deepEqual(JSON.parse(options.body),{
+   secret:'synthetic-secret',review_probe:true,review_recipient:payload.email
+  });
+  return Response.json({ok:false,error:'Invalid fields'});
+ });
+ assert.equal((await send('wrong@example.invalid')).status,400);
+ assert.equal(stub.mock.callCount(),0);
+ assert.equal((await send(payload.email)).status,503);
+ assert.equal(stub.mock.callCount(),1);
+});

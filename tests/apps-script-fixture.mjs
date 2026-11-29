@@ -4,12 +4,13 @@ import {createContext, runInContext} from 'node:vm';
 
 const source=readFileSync(new URL('../google-apps-script/Code.gs',import.meta.url),'utf8');
 
-export function appsScriptFixture() {
+export function appsScriptFixture(properties={}) {
  const rows=[];
  const emails=[];
  const calendar=[];
  const errors=[];
  const requestBodies=[];
+ const openedSheets=[];
  const sharedSecret=randomUUID();
  let maxColumns=26;
  let failAcknowledgement=false;
@@ -45,10 +46,19 @@ export function appsScriptFixture() {
   getRange:range,
   getDataRange:()=>range(1,1,rows.length,sheet.getLastColumn())
  };
+ function calendarFor(id){
+  return {
+   getId:()=>id,
+   createEvent(title,starts,ends,details){
+    calendar.push({title,starts,ends,details,calendarId:id});
+    return {getId:()=>String(calendar.length)};
+   }
+  };
+ }
  const ctx=createContext({
   Date,
   console:{error:e=>errors.push(String(e))},
-  PropertiesService:{getScriptProperties:()=>({getProperty:key=>key==='SHARED_SECRET'?sharedSecret:'fixture-sheet'})},
+  PropertiesService:{getScriptProperties:()=>({getProperty:key=>key==='SHARED_SECRET'?sharedSecret:(properties[key]??(key==='SPREADSHEET_ID'?'fixture-sheet':null))})},
   LockService:{getScriptLock:()=>({
    tryLock(){if(locked)return false;locked=true;return true;},
    releaseLock(){locked=false;}
@@ -58,7 +68,7 @@ export function appsScriptFixture() {
    if(format==='HH:mm')return local.slice(11,16);
    return format==='yyyyMMdd'?local.slice(0,10).replaceAll('-',''):local.slice(0,10);
   },getUuid:randomUUID},
-  SpreadsheetApp:{openById:()=>({getSheetByName:()=>sheet}),flush:()=>{flushes++;}},
+  SpreadsheetApp:{openById(id){openedSheets.push(id);return {getSheetByName:()=>sheet};},flush:()=>{flushes++;}},
   MailApp:{sendEmail(mail){
    if(failAcknowledgement&&mail.subject.startsWith('We received your enquiry')){
     failAcknowledgement=false;
@@ -66,18 +76,16 @@ export function appsScriptFixture() {
    }
    emails.push({...mail});
   }},
-  CalendarApp:{getDefaultCalendar:()=>({
-   createEvent(title,starts,ends,details){
-    calendar.push({title,starts,ends,details});
-    return {getId:()=>String(calendar.length)};
-   }
-  })},
+  CalendarApp:{
+   getDefaultCalendar:()=>calendarFor('primary-calendar'),
+   getCalendarById:id=>['primary-calendar','review-calendar'].includes(id)?calendarFor(id):null
+  },
   ContentService:{createTextOutput:text=>({setMimeType:()=>text}),MimeType:{JSON:'json'}}
  });
  runInContext(source,ctx);
  rows.push([...runInContext('COL',ctx)]);
  return {
-  rows,emails,calendar,errors,requestBodies,sharedSecret,
+  rows,emails,calendar,errors,requestBodies,openedSheets,sharedSecret,
   get flushes(){return flushes;},
   failNextAcknowledgement(){failAcknowledgement=true;},
   submit(fields){

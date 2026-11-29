@@ -63,7 +63,11 @@ async function call(path,{method='GET',data,status=200,cookie,organization}={}){
  return {body,cookie:response.headers.get('set-cookie')?.split(';')[0]};
 }
 
-const apps=appsScriptFixture();
+const reviewRecipient='website@example.invalid';
+const apps=appsScriptFixture({
+ ENQUIRY_REVIEW_MODE:'true',ENQUIRY_REVIEW_RECIPIENT:reviewRecipient,
+ REVIEW_CALENDAR_ID:'review-calendar',REVIEW_SPREADSHEET_ID:'review-sheet'
+});
 const fakeGoogle=createServer(async(req,res)=>{
  try{
   assert.equal(req.method,'POST');
@@ -115,7 +119,7 @@ try {
   main:join(website,'worker.js'),
   compatibility_date:'2026-11-01',
   assets:{directory:join(website,'public'),binding:'ASSETS',run_worker_first:['/api/*']},
-  vars:{GAS_WEBAPP_URL:scriptURL,CMS_ENQUIRY_ENABLED:'true',CMS_URL:cmsUrl}
+  vars:{GAS_WEBAPP_URL:scriptURL,CMS_ENQUIRY_ENABLED:'true',CMS_URL:cmsUrl,ENQUIRY_REVIEW_MODE:'true',ENQUIRY_REVIEW_RECIPIENT:reviewRecipient}
  }));
  const siteServer=start(wrangler,['dev','--local','--config',siteConfig,'--ip',host,'--port',String(websitePort),'--inspector-port','9242',
   '--var','CARDAH_SHARED_SECRET:'+apps.sharedSecret,'--var','CMS_ENQUIRY_KEY_ID:'+key.key_id,'--var','CMS_ENQUIRY_SECRET:'+key.secret]);
@@ -135,7 +139,7 @@ try {
  });
  await page.goto(siteUrl+'/start-project.html');
  const name='Synthetic Website Review';
- const email='website@example.invalid';
+ const email=reviewRecipient;
  const description='Planning a renovation and a review of the existing drawings.';
  const service='Architectural Design';
  await page.locator(`input[name="service"][value="${service}"]`).check();
@@ -171,6 +175,10 @@ try {
  assert.deepEqual(apps.emails.map(mail=>mail.subject),['New project enquiry | '+reference,'We received your enquiry | '+reference]);
  assert.equal(apps.calendar.length,0);
  assert.equal(apps.rows[1][11],'REQUESTED');
+ assert.ok(apps.openedSheets.length>0);
+ assert.ok(apps.openedSheets.every(id=>id==='review-sheet'));
+ assert.ok(apps.emails.every(mail=>mail.to===reviewRecipient));
+ assert.ok(apps.requestBodies.filter(request=>request.review_probe).every(probe=>!probe.name&&!probe.email&&!probe.description));
 
  const [leadResponse,messageResponse,notificationResponse]=await Promise.all([
   call('/leads',session),call('/messages',session),call('/website-enquiry-notifications',session)

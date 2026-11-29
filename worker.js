@@ -19,6 +19,21 @@ export default {
 
   if(!env.GAS_WEBAPP_URL||!env.CARDAH_SHARED_SECRET)return error('Enquiry service has not been activated yet.',503);
   const payload={...fields,secret:env.CARDAH_SHARED_SECRET};
+  if(env.ENQUIRY_REVIEW_MODE==='true'){
+   const recipient=(env.ENQUIRY_REVIEW_RECIPIENT??'').trim().toLowerCase();
+   if(!recipient||env.CMS_ENQUIRY_ENABLED!=='true')return error('The enquiry review is unavailable.',503);
+   if(fields.email.toLowerCase()!==recipient)return error('Use the configured review email address.',400);
+   // Check the deployment without sending enquiry data. Legacy deployments reject this probe.
+   try{
+    const {response,result}=await postToAppsScript(env,{
+     secret:env.CARDAH_SHARED_SECRET,review_probe:true,review_recipient:recipient
+    });
+    if(!response.ok||result.review_mode!==true||result.ok!==true)return error('The enquiry review is unavailable.',503);
+   }catch{
+    return error('The enquiry review is unavailable.',503);
+   }
+   payload.review_enquiry=true;
+  }
   let expectedReference;
   if(env.CMS_ENQUIRY_ENABLED==='true'){
    const submissionId=request.headers.get('Idempotency-Key')??'';
@@ -42,8 +57,7 @@ export default {
   }
 
   try{
-   const response=await fetch(env.GAS_WEBAPP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),redirect:'follow',signal:AbortSignal.timeout(20000)});
-   const result=await response.json();
+   const {response,result}=await postToAppsScript(env,payload);
    if(!response.ok||result.ok!==true||typeof result.reference!=='string'||(expectedReference&&result.reference!==expectedReference)){
     return error('Unable to record the enquiry. Please try again.',502);
    }
@@ -53,6 +67,14 @@ export default {
   }
  }
 };
+
+async function postToAppsScript(env,payload){
+ const response=await fetch(env.GAS_WEBAPP_URL,{
+  method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),
+  redirect:'follow',signal:AbortSignal.timeout(20000)
+ });
+ return {response,result:await response.json()};
+}
 
 async function readEnquiry(request){
  if(Number(request.headers.get('Content-Length'))>maxBody)return {status:413};
