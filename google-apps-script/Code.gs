@@ -23,14 +23,62 @@ function doPost(e){
   if(clean('website'))return response({ok:true,reference:'RECEIVED'});
   const name=clean('name',80),email=clean('email',130),service=clean('service',100),desc=clean('description',2500);
   if(!name||!/^\S+@\S+\.\S+$/.test(email)||!service||desc.length<15)return response({ok:false,error:'Invalid fields'});
-  const ref='CS-'+Utilities.formatDate(new Date(),'Africa/Lagos','yyyyMMdd')+'-'+Utilities.getUuid().slice(0,8).toUpperCase();
+  const crmRef=d.crm_reference;
+  if(crmRef!==undefined&&(typeof crmRef!=='string'||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(crmRef)))return response({ok:false,error:'Invalid CRM reference'});
+  const ref=crmRef?'CS-'+crmRef.toUpperCase():'CS-'+Utilities.formatDate(new Date(),'Africa/Lagos','yyyyMMdd')+'-'+Utilities.getUuid().slice(0,8).toUpperCase();
   const fields=[ref,new Date(),name,email,service,clean('location',100),clean('timeline',80),clean('budget',80),desc,clean('consult-date',10),clean('consult-time',5),'REQUESTED','','','',''];
-  const sheet=getSheet();sheet.appendRow(fields.map((v,i)=>typeof v==='string'&&v.startsWith('=')?"'"+v:v));
-  const msg='Reference: '+ref+'\nName: '+name+'\nEmail: '+email+'\nService: '+service+'\nLocation: '+clean('location')+'\nTimeline: '+clean('timeline')+'\nBudget: '+clean('budget')+'\nRequested date: '+clean('consult-date')+'\nRequested time (WAT): '+clean('consult-time')+'\n\nProject description:\n'+desc;
-  MailApp.sendEmail({to:BUSINESS_EMAIL,replyTo:email,subject:'New project enquiry | '+ref,body:msg});
-  MailApp.sendEmail({to:email,subject:'We received your enquiry | '+ref,body:'Hello '+name+',\n\nCARDAH STUDIOS has received your project enquiry ('+ref+').\n\nIf you requested a consultation, the date and time are NOT yet confirmed. We will contact you to confirm availability.\n\nThank you,\nCARDAH STUDIOS\n'+BUSINESS_EMAIL});
+  const sheet=getSheet();
+  if(crmRef){
+   const delivery=enquiryDeliveryColumns(sheet);
+   let row=findEnquiry(sheet,ref);
+   if(!row){
+    appendEnquiry(sheet,fields);
+    SpreadsheetApp.flush();
+    row=findEnquiry(sheet,ref);
+    if(!row)throw Error('Unable to locate saved enquiry');
+   }
+   sendEnquiryEmails(sheet.getRange(row,1,1,COL.length).getDisplayValues()[0],sheet.getRange(row,delivery[0]),sheet.getRange(row,delivery[1]));
+  }else{
+   appendEnquiry(sheet,fields);
+   sendEnquiryEmails(fields);
+  }
   return response({ok:true,reference:ref});
  }catch(err){console.error(err);return response({ok:false,error:'Processing failed'});}finally{lock.releaseLock();}
+}
+function appendEnquiry(sheet,fields){
+ sheet.appendRow(fields.map(v=>typeof v==='string'&&v.startsWith('=')?"'"+v:v));
+}
+function findEnquiry(sheet,ref){
+ const rows=sheet.getLastRow()-1;
+ if(rows<1)return 0;
+ const match=sheet.getRange(2,1,rows,1).createTextFinder(ref).matchEntireCell(true).findNext();
+ return match?match.getRow():0;
+}
+function enquiryDeliveryColumns(sheet){
+ const width=Math.max(COL.length,sheet.getLastColumn());
+ const headers=sheet.getRange(1,1,1,width).getDisplayValues()[0];
+ let last=width;
+ return ['Website staff notification sent','Website acknowledgement sent'].map(header=>{
+  const existing=headers.indexOf(header,COL.length);
+  if(existing!==-1)return existing+1;
+  last+=1;
+  const max=sheet.getMaxColumns();
+  if(last>max)sheet.insertColumnsAfter(max,last-max);
+  sheet.getRange(1,last).setValue(header);
+  return last;
+ });
+}
+function sendEnquiryEmails(fields,staffSent,ackSent){
+ const [ref,,name,email,service,location,timeline,budget,description,date,time]=fields;
+ if(!staffSent||!staffSent.getValue()){
+  const msg='Reference: '+ref+'\nName: '+name+'\nEmail: '+email+'\nService: '+service+'\nLocation: '+location+'\nTimeline: '+timeline+'\nBudget: '+budget+'\nRequested date: '+date+'\nRequested time (WAT): '+time+'\n\nProject description:\n'+description;
+  MailApp.sendEmail({to:BUSINESS_EMAIL,replyTo:email,subject:'New project enquiry | '+ref,body:msg});
+  if(staffSent){staffSent.setValue(new Date());SpreadsheetApp.flush();}
+ }
+ if(!ackSent||!ackSent.getValue()){
+  MailApp.sendEmail({to:email,subject:'We received your enquiry | '+ref,body:'Hello '+name+',\n\nCARDAH STUDIOS has received your project enquiry ('+ref+').\n\nIf you requested a consultation, the date and time are NOT yet confirmed. We will contact you to confirm availability.\n\nThank you,\nCARDAH STUDIOS\n'+BUSINESS_EMAIL});
+  if(ackSent){ackSent.setValue(new Date());SpreadsheetApp.flush();}
+ }
 }
 function response(o){return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
 function getSheet(){const id=PropertiesService.getScriptProperties().getProperty('SPREADSHEET_ID');if(!id)throw Error('Run setup() first');return SpreadsheetApp.openById(id).getSheetByName(SHEET_NAME);}

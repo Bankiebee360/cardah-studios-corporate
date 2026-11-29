@@ -1,1 +1,13 @@
-{"private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/enquiry.test.mjs",
+    "test:review": "node tests/enquiry-review.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.51.1",
+    "wrangler": "^4.0.0"
+  }
+}
