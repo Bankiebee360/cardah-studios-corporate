@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import {randomUUID} from 'node:crypto';
+import {createHmac,randomUUID} from 'node:crypto';
 import test from 'node:test';
 import {appsScriptFixture} from './apps-script-fixture.mjs';
 import worker from '../worker.js';
+import {forwardProjectEnquiry} from '../cms-enquiry.mjs';
 
 const payload={
  name:'Synthetic client',email:'enquiry@example.invalid',service:'Architecture',
@@ -117,6 +118,30 @@ test('the signed CRM request rejects redirects before forwarding to Apps Script'
  });
  assert.equal(response.status,503);
  assert.equal(stub.mock.callCount(),1);
+});
+
+test('the review service binding receives the signed enquiry without a public fetch',async(t)=>{
+ const externalFetch=t.mock.method(globalThis,'fetch',async()=>assert.fail('The review uses the CMS service binding'));
+ const submissionId=randomUUID(),keyId=randomUUID(),secret='a'.repeat(64),reference=randomUUID();
+ const result=await forwardProjectEnquiry(payload,{
+  CMS_URL:'https://cms.example.invalid',CMS_ENQUIRY_KEY_ID:keyId,CMS_ENQUIRY_SECRET:secret,
+  CMS_API:{async fetch(request){
+   assert.equal(request.url,'https://cms.example.invalid/api/v1/website-enquiries');
+   assert.equal(request.method,'POST');
+   assert.equal(request.redirect,'manual');
+   assert.equal(request.headers.get('X-Cardah-Key-Id'),keyId);
+   assert.equal(request.headers.get('Idempotency-Key'),submissionId);
+   assert.equal(request.headers.has('Origin'),false);
+   const timestamp=request.headers.get('X-Cardah-Timestamp'),body=await request.text();
+   assert.equal(JSON.parse(body).email,payload.email);
+   assert.equal(request.headers.get('X-Cardah-Signature'),createHmac('sha256',Buffer.from(secret,'hex'))
+    .update(`v1\n${timestamp}\n${submissionId}\n${body}`).digest('hex'));
+   return Response.json({ok:true,reference},{status:201});
+  }}
+ },submissionId);
+ assert.equal(result.status,201);
+ assert.deepEqual(await result.json(),{ok:true,reference});
+ assert.equal(externalFetch.mock.callCount(),0);
 });
 
 const reviewProperties={

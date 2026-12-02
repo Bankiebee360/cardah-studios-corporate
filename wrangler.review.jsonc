@@ -9,6 +9,7 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
+  "services": [{ "binding": "CMS_API", "service": "cardah-cms-api-preview" }],
   "vars": {
     "CMS_URL": "https://cardah-cms-dashboard-preview.boluafolabi360.workers.dev",
     "CMS_ENQUIRY_ENABLED": "true",

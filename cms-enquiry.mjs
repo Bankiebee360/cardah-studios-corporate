@@ -23,7 +23,7 @@ export async function forwardProjectEnquiry(fields, env, submissionId) {
  const key = await crypto.subtle.importKey('raw', keyBytes, {name:'HMAC', hash:'SHA-256'}, false, ['sign']);
  const signed = new TextEncoder().encode('v1\n' + timestamp + '\n' + submissionId + '\n' + body);
  const signature = Array.from(new Uint8Array(await crypto.subtle.sign('HMAC', key, signed)), byte => byte.toString(16).padStart(2, '0')).join('');
- const response = await fetch(endpoint, {
+ const requestOptions = {
   method:'POST', body, redirect:'manual', signal:AbortSignal.timeout(10_000),
   headers:{
    'Content-Type':'application/json',
@@ -32,7 +32,10 @@ export async function forwardProjectEnquiry(fields, env, submissionId) {
    'X-Cardah-Signature':signature,
    'Idempotency-Key':submissionId
   }
- });
+ };
+ const response = await (env.CMS_API
+  ? env.CMS_API.fetch(new Request(endpoint, requestOptions))
+  : fetch(endpoint, requestOptions));
  if (response.status >= 300 && response.status < 400) throw new Error('CMS enquiry endpoint redirected');
  return response;
 }
