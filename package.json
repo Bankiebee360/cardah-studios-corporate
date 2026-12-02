@@ -3,6 +3,7 @@
   "type": "module",
   "scripts": {
     "deploy": "wrangler deploy",
+    "deploy:review": "wrangler deploy --config wrangler.review.jsonc --keep-vars",
     "test": "node --test tests/enquiry.test.mjs",
     "test:review": "node tests/enquiry-review.mjs"
   },
