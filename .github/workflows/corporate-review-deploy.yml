@@ -1,0 +1,57 @@
+name: Deploy corporate review Worker
+
+on:
+  push:
+    branches:
+      - phase18-website-crm-review
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corporate-review-deploy
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: github.repository == 'Bankiebee360/cardah-studios-corporate' && github.ref == 'refs/heads/phase18-website-crm-review'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Validate the review deployment target
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const config = JSON.parse(readFileSync('wrangler.review.jsonc', 'utf8'));
+          assert.equal(config.name, 'cardah-studios-corporate-review');
+          assert.equal(config.route, undefined);
+          assert.equal(config.routes, undefined);
+          assert.equal(config.env, undefined);
+          assert.equal(config.vars.ENQUIRY_REVIEW_MODE, 'true');
+          assert.equal(config.vars.CMS_ENQUIRY_ENABLED, 'true');
+          assert.equal(config.vars.CMS_URL, 'https://cardah-cms-dashboard-preview.boluafolabi360.workers.dev');
+          JS
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run deploy:review -- --dry-run
+      - name: Deploy and verify the review Worker
+        env:
+          CLOUDFLARE_ACCOUNT_ID: bf09a3fff8f80b0ee3a5e27678d207fb
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_REVIEW_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::notice::Add the CLOUDFLARE_REVIEW_API_TOKEN Actions secret, then rerun this workflow to deploy."
+            exit 0
+          fi
+
+          npm run deploy:review
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 15 \
+            https://cardah-studios-corporate-review.boluafolabi360.workers.dev/start-project \
+            --output "$RUNNER_TEMP/corporate-review-form.html"
+          grep -q 'id="start-form"' "$RUNNER_TEMP/corporate-review-form.html"
