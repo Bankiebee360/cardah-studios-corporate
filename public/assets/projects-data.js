@@ -752,12 +752,24 @@ window.CARDAH_PROJECTS = [
     "type": "Live website",
     "category": "digital",
     "label": "DIGITAL PRODUCTS / LIVE WEBSITE",
-    "image": "assets/cardah-studios-website-digital.svg",
-    "imageAlt": "CARDAH STUDIOS Corporate Website typographic digital project cover",
+    "image": "assets/cardah-current-home.jpg",
+    "imageAlt": "Actual CARDAH STUDIOS current corporate website homepage",
     "views": [
       {
-        "label": "PROJECT OVERVIEW",
-        "image": "assets/cardah-studios-website-digital.svg"
+        "label": "HOMEPAGE — SPACE. FORM. FEELING.",
+        "image": "assets/cardah-current-home.jpg"
+      },
+      {
+        "label": "INTERACTIVE PROJECT ARCHIVE",
+        "image": "assets/cardah-current-archive.jpg"
+      },
+      {
+        "label": "SERVICES — CONNECTED DISCIPLINES",
+        "image": "assets/cardah-current-services.jpg"
+      },
+      {
+        "label": "PROJECT ENQUIRY INTERFACE",
+        "image": "assets/cardah-current-inquiry.jpg"
       }
     ],
     "service": "Website & Application Development",
@@ -803,5 +815,229 @@ window.CARDAH_PROJECTS = [
     "service": "Website & Application Development",
     "description": "A sports research and analytics application with fixture research, ticket review tools and performance tracking. Under development; not launched.",
     "displayOrder": 14
+  },
+  {
+    "title": "BEYOU LUXURY",
+    "slug": "beyou-luxury",
+    "publishedAt": "2026-12-04T12:00:00+01:00",
+    "sortOrder": 15,
+    "type": "Brand identity and apparel design portfolio",
+    "category": "branding",
+    "label": "FASHION BRANDING / APPAREL DESIGN",
+    "image": "assets/beyou-luxury-cover.webp",
+    "imageAlt": "BEYOU LUXURY — Campaign artwork",
+    "views": [
+      {
+        "label": "CAMPAIGN ARTWORK",
+        "image": "assets/beyou-luxury-01.webp"
+      },
+      {
+        "label": "APPAREL IN AN EDITORIAL SETTING",
+        "image": "assets/beyou-luxury-02.webp"
+      },
+      {
+        "label": "GARMENT GRAPHIC DETAILS",
+        "image": "assets/beyou-luxury-03.webp"
+      },
+      {
+        "label": "GRAPHIC APPAREL RANGE",
+        "image": "assets/beyou-luxury-04.webp"
+      },
+      {
+        "label": "HEADWEAR FRONT VIEW",
+        "image": "assets/beyou-luxury-05.webp"
+      },
+      {
+        "label": "HEADWEAR SIDE DETAIL",
+        "image": "assets/beyou-luxury-06.webp"
+      },
+      {
+        "label": "ALTERNATE CAP PROFILE",
+        "image": "assets/beyou-luxury-07.webp"
+      },
+      {
+        "label": "BUCKET HAT CONCEPT",
+        "image": "assets/beyou-luxury-08.webp"
+      },
+      {
+        "label": "GARMENT LABEL",
+        "image": "assets/beyou-luxury-09.webp"
+      },
+      {
+        "label": "HANG TAGS",
+        "image": "assets/beyou-luxury-10.webp"
+      },
+      {
+        "label": "BRAND STICKER",
+        "image": "assets/beyou-luxury-11.webp"
+      },
+      {
+        "label": "OPENING EXPERIENCE AND PACKAGING",
+        "image": "assets/beyou-luxury-12.webp"
+      },
+      {
+        "label": "PROTECTIVE GARMENT PACKAGING",
+        "image": "assets/beyou-luxury-13.webp"
+      },
+      {
+        "label": "DIGITAL BRAND TOUCHPOINT",
+        "image": "assets/beyou-luxury-14.webp"
+      }
+    ],
+    "service": "Brand Identity & Visual Design",
+    "description": "A visual identity for a streetwear label built around self-expression. The project brings the brand to life across apparel graphics, headwear, packaging and digital touchpoints. The resulting design system includes apparel graphics, caps, labels, stickers, hang tags, packaging concepts, a social media mockup and campaign imagery.",
+    "displayOrder": 18
+  },
+  {
+    "title": "Midnight Mirage 3.0",
+    "slug": "midnight-mirage-3",
+    "publishedAt": "2026-12-04T12:00:00+01:00",
+    "sortOrder": 16,
+    "type": "Event campaign design portfolio",
+    "category": "branding",
+    "label": "EVENT BRANDING / GRAPHIC DESIGN",
+    "image": "assets/midnight-mirage-3-cover.webp",
+    "imageAlt": "Midnight Mirage 3.0 — Event key visual",
+    "views": [
+      {
+        "label": "EVENT KEY VISUAL",
+        "image": "assets/midnight-mirage-3-01.webp"
+      },
+      {
+        "label": "TICKET INFORMATION LAYOUT",
+        "image": "assets/midnight-mirage-3-02.webp"
+      },
+      {
+        "label": "TICKET AVAILABILITY UPDATE",
+        "image": "assets/midnight-mirage-3-03.webp"
+      },
+      {
+        "label": "LINEUP ANNOUNCEMENT",
+        "image": "assets/midnight-mirage-3-04.webp"
+      },
+      {
+        "label": "VENDOR ACTIVATION",
+        "image": "assets/midnight-mirage-3-05.webp"
+      },
+      {
+        "label": "VENDOR FEATURE",
+        "image": "assets/midnight-mirage-3-06.webp"
+      },
+      {
+        "label": "VENDOR FEATURE",
+        "image": "assets/midnight-mirage-3-07.webp"
+      },
+      {
+        "label": "FOUR-DAY COUNTDOWN",
+        "image": "assets/midnight-mirage-3-08.webp"
+      },
+      {
+        "label": "THREE-DAY COUNTDOWN",
+        "image": "assets/midnight-mirage-3-09.webp"
+      },
+      {
+        "label": "TWO-DAY COUNTDOWN",
+        "image": "assets/midnight-mirage-3-10.webp"
+      },
+      {
+        "label": "ONE-DAY COUNTDOWN",
+        "image": "assets/midnight-mirage-3-11.webp"
+      },
+      {
+        "label": "HOUSE RULES",
+        "image": "assets/midnight-mirage-3-12.webp"
+      },
+      {
+        "label": "LIVE EVENT ARTWORK",
+        "image": "assets/midnight-mirage-3-13.webp"
+      },
+      {
+        "label": "CLOSING CAMPAIGN ARTWORK",
+        "image": "assets/midnight-mirage-3-14.webp"
+      }
+    ],
+    "service": "Event Branding & Graphic Design",
+    "description": "A cohesive promotional campaign for Midnight Mirage 3.0, translating the party identity into a series of expressive nightlife graphics. A coordinated suite of event graphics spanning the main flyer, ticket updates, lineup, vendor announcements, countdowns, house rules and closing communications.",
+    "displayOrder": 19
+  },
+  {
+    "title": "Elite × Kingkales 8KM Run",
+    "slug": "elite-kingkales-8km-run",
+    "publishedAt": "2026-12-04T12:00:00+01:00",
+    "sortOrder": 17,
+    "type": "Pre-event creative campaign and design concepts",
+    "category": "branding",
+    "label": "EVENT BRANDING / GRAPHIC DESIGN",
+    "image": "assets/elite-kingkales-8km-run-cover.webp",
+    "imageAlt": "Elite × Kingkales 8KM Run — Main mobile campaign artwork",
+    "views": [
+      {
+        "label": "MAIN MOBILE CAMPAIGN ARTWORK",
+        "image": "assets/elite-kingkales-8km-run-01.webp"
+      },
+      {
+        "label": "RACE VEST DESIGN EXPLORATION",
+        "image": "assets/elite-kingkales-8km-run-02.webp"
+      },
+      {
+        "label": "MEDAL DESIGN EXPLORATION",
+        "image": "assets/elite-kingkales-8km-run-03.webp"
+      },
+      {
+        "label": "RUNNING FLAG DESIGN EXPLORATION",
+        "image": "assets/elite-kingkales-8km-run-04.webp"
+      },
+      {
+        "label": "SPONSORSHIP CAMPAIGN",
+        "image": "assets/elite-kingkales-8km-run-05.webp"
+      },
+      {
+        "label": "VOLUNTEER RECRUITMENT",
+        "image": "assets/elite-kingkales-8km-run-06.webp"
+      },
+      {
+        "label": "RACE PREPARATION COMMUNICATION",
+        "image": "assets/elite-kingkales-8km-run-07.webp"
+      },
+      {
+        "label": "FIVE-DAY COUNTDOWN",
+        "image": "assets/elite-kingkales-8km-run-08.webp"
+      },
+      {
+        "label": "FOUR-DAY COUNTDOWN",
+        "image": "assets/elite-kingkales-8km-run-09.webp"
+      },
+      {
+        "label": "THREE-DAY COUNTDOWN",
+        "image": "assets/elite-kingkales-8km-run-10.webp"
+      },
+      {
+        "label": "TWO-DAY COUNTDOWN",
+        "image": "assets/elite-kingkales-8km-run-11.webp"
+      },
+      {
+        "label": "ONE-DAY COUNTDOWN",
+        "image": "assets/elite-kingkales-8km-run-12.webp"
+      },
+      {
+        "label": "PREPARED RACE-DAY ARTWORK",
+        "image": "assets/elite-kingkales-8km-run-13.webp"
+      },
+      {
+        "label": "PARTNER APPRECIATION ARTWORK",
+        "image": "assets/elite-kingkales-8km-run-14.webp"
+      },
+      {
+        "label": "PARTNER APPRECIATION ARTWORK",
+        "image": "assets/elite-kingkales-8km-run-15.webp"
+      },
+      {
+        "label": "PARTNER APPRECIATION ARTWORK",
+        "image": "assets/elite-kingkales-8km-run-16.webp"
+      }
+    ],
+    "service": "Event Branding & Graphic Design",
+    "description": "A dynamic race identity and communications campaign for Elite Hotel & Suites and Kingkales Fitness Hub in Ifo, Ogun State. The visual system supports awareness, participation, volunteers and sponsor recognition. The design work includes mobile promotion, race merchandise concepts, medal design explorations, sponsor and volunteer communications, countdown graphics and race preparation materials. This is a design showcase prepared ahead of the event.",
+    "displayOrder": 20
   }
 ];
