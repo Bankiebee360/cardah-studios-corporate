@@ -803,5 +803,69 @@ window.CARDAH_PROJECTS = [
     "service": "Website & Application Development",
     "description": "A sports research and analytics application with fixture research, ticket review tools and performance tracking. Under development; not launched.",
     "displayOrder": 14
+  },
+  {
+    "title": "CMIC Exhibition Booth",
+    "slug": "cmic-exhibition-booth",
+    "publishedAt": "2026-12-06T20:00:00+01:00",
+    "sortOrder": 21,
+    "displayOrder": 21,
+    "type": "Commercial Exhibition / Spatial Design",
+    "category": "commercial",
+    "label": "EXHIBITION DESIGN / 3D VISUALIZATION",
+    "image": "assets/cmic-exhibition-booth-01.webp",
+    "imageAlt": "CMIC Exhibition Booth",
+    "views": [
+      {
+        "label": "MAIN BOOTH PERSPECTIVE",
+        "image": "assets/cmic-exhibition-booth-01.webp"
+      },
+      {
+        "label": "FRONT INTERIOR ELEVATION",
+        "image": "assets/cmic-exhibition-booth-02.webp"
+      },
+      {
+        "label": "INTERIOR PERSPECTIVE",
+        "image": "assets/cmic-exhibition-booth-03.webp"
+      },
+      {
+        "label": "CLIENT LOUNGE",
+        "image": "assets/cmic-exhibition-booth-04.webp"
+      },
+      {
+        "label": "CANOPY AXONOMETRIC",
+        "image": "assets/cmic-exhibition-booth-05.webp"
+      },
+      {
+        "label": "SECTIONAL AXONOMETRIC",
+        "image": "assets/cmic-exhibition-booth-06.webp"
+      },
+      {
+        "label": "TRANSVERSE SECTION",
+        "image": "assets/cmic-exhibition-booth-07.webp"
+      },
+      {
+        "label": "CURVED GLASS RECEPTION COUNTER",
+        "image": "assets/cmic-exhibition-booth-08.webp"
+      },
+      {
+        "label": "WALNUT COLUMN AND PLANTER",
+        "image": "assets/cmic-exhibition-booth-09.webp"
+      },
+      {
+        "label": "FLOOR AND CEILING CONCEPT PLANS",
+        "image": "assets/cmic-exhibition-booth-10.webp"
+      },
+      {
+        "label": "CONCEPT ELEVATIONS AND SECTIONS",
+        "image": "assets/cmic-exhibition-booth-11.webp"
+      },
+      {
+        "label": "CONCEPT AXONOMETRIC AND JOINERY",
+        "image": "assets/cmic-exhibition-booth-12.webp"
+      }
+    ],
+    "service": "Exhibition Design & 3D Visualization",
+    "description": "A branded exhibition booth concept bringing product displays, a curved glass reception counter, a demonstration zone and a dedicated client lounge into one cohesive environment. Warm walnut finishes, white display joinery, deep blue flooring and soft track lighting create a welcoming corporate setting."
   }
 ];
