@@ -1,0 +1,41 @@
+name: Import CMIC gallery assets
+on:
+  push:
+    branches: [cmic-exhibition-portfolio]
+    paths: ['.github/workflows/import-cmic-assets.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify the gallery images
+        working-directory: public/assets
+        run: |
+          set -euo pipefail
+          for n in $(seq -w 1 12); do
+            filename="cmic-exhibition-booth-${n}.webp"
+            curl --fail --silent --show-error --location --retry 3 "https://boluafolabi-portfolio.boluafolabi360.workers.dev/assets/${filename}" -o "$filename"
+          done
+          sha256sum --check <<'CHECKSUMS'
+          c0907836264f564a5198cb6d99fb691d6e1a99de93427605a835dcc8d378c922  cmic-exhibition-booth-01.webp
+          a5d6849ac4f4d9252264ad4fd61a085d1fc5a8a2fe8a4c5eccd8e116a8c08e00  cmic-exhibition-booth-02.webp
+          a9d53057364f72a9a7e90ace214b43bb7d20de07de9d64373dea685c653089cb  cmic-exhibition-booth-03.webp
+          5525af6813bb082f25ad4d866edeb232406849cbee34f0256f5e577604ae8bdf  cmic-exhibition-booth-04.webp
+          f33974c84dd5185da1044ff1db476ca263b9ff657524fcf4b4ed8a8dc5d4f531  cmic-exhibition-booth-05.webp
+          dcd6cac8cea9d09af1e7009f6c62d739088561019e7e524967fe5fd6aa1e7474  cmic-exhibition-booth-06.webp
+          99e3b5d3b1836666fda1726da38504bb61e0146407e7d025f57c18e6213d4283  cmic-exhibition-booth-07.webp
+          8b07bcefc8e3c75b1e38d65f64ad788738a48c49cc329828095bab0656154017  cmic-exhibition-booth-08.webp
+          9736437a9fd7aff3e444e4e5677806de69f2789b5c57a5d6f053ef4253ea1c5c  cmic-exhibition-booth-09.webp
+          839799797b5ec5e7180173a678333d8ab5f28d1a8855624fd1df9352e565b298  cmic-exhibition-booth-10.webp
+          6a06b332d8856f46b3e814fa01119f64b10f92587697ae13093b0ef7376d5625  cmic-exhibition-booth-11.webp
+          4d0bfb1498d5460a1b848a0afcdb50e3e3fb1a8f13393d5ee079232e60c5d2e5  cmic-exhibition-booth-12.webp
+          CHECKSUMS
+      - name: Commit verified image assets
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/assets/cmic-exhibition-booth-*.webp
+          git commit -m 'Add verified CMIC exhibition booth images'
+          git push origin HEAD:cmic-exhibition-portfolio
