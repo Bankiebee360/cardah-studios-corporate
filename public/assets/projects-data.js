@@ -867,5 +867,66 @@ window.CARDAH_PROJECTS = [
     ],
     "service": "Exhibition Design & 3D Visualization",
     "description": "A branded exhibition booth concept bringing product displays, a curved glass reception counter, a demonstration zone and a dedicated client lounge into one cohesive environment. Warm walnut finishes, white display joinery, deep blue flooring and soft track lighting create a welcoming corporate setting."
+  },
+  {
+    "title": "Vertex Residence",
+    "slug": "vertex-residence",
+    "publishedAt": "2026-12-08T02:00:00+01:00",
+    "sortOrder": 22,
+    "displayOrder": 22,
+    "type": "Residential Architecture",
+    "category": "architecture",
+    "label": "RESIDENTIAL ARCHITECTURE / 3D VISUALIZATION",
+    "image": "assets/vertex-residence-01.webp",
+    "imageAlt": "Vertex Residence front façade in daylight",
+    "views": [
+      {
+        "label": "FRONT FAÇADE IN DAYLIGHT",
+        "image": "assets/vertex-residence-01.webp"
+      },
+      {
+        "label": "STREET-LEVEL PERSPECTIVE",
+        "image": "assets/vertex-residence-02.webp"
+      },
+      {
+        "label": "FRONT FAÇADE AT DUSK",
+        "image": "assets/vertex-residence-03.webp"
+      },
+      {
+        "label": "BALCONY LIGHTING AT DUSK",
+        "image": "assets/vertex-residence-04.webp"
+      },
+      {
+        "label": "BALCONY AND SIDE ELEVATION",
+        "image": "assets/vertex-residence-05.webp"
+      },
+      {
+        "label": "GLAZING AND MAIN ENTRANCE",
+        "image": "assets/vertex-residence-06.webp"
+      },
+      {
+        "label": "ENTRANCE MATERIAL DETAIL",
+        "image": "assets/vertex-residence-07.webp"
+      },
+      {
+        "label": "ELEVATED ENTRANCE VIEW",
+        "image": "assets/vertex-residence-08.webp"
+      },
+      {
+        "label": "DRIVEWAY AND SIDE APPROACH",
+        "image": "assets/vertex-residence-09.webp"
+      },
+      {
+        "label": "SITE AXONOMETRIC",
+        "image": "assets/vertex-residence-10.webp"
+      },
+      {
+        "label": "GROUND, FIRST-FLOOR AND ROOF PLANS",
+        "image": "assets/vertex-residence-11.webp"
+      }
+    ],
+    "service": "Architectural Design & 3D Visualization",
+    "description": "A two-storey residence with tall glazing set into a deep façade recess, a sheltered balcony and warm brick framing the entrance. Daylight and dusk renders show how light changes the façade, while the axonometric and plans explain the layout."
   }
 ];
+
