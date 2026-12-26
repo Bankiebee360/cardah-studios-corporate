@@ -100,3 +100,31 @@ body > header .corporate-project-logo{filter:none!important}
  .site-header .menu-toggle{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;min-width:75px;justify-content:center;padding:0 10px!important}
  .site-header .menu-toggle::before{content:'MENU';font:600 10px/1 'DM Mono',monospace;letter-spacing:.05em;color:currentColor}
 }
+
+
+/* Editorial quality pass: preserve the architectural grid and studio palette. */
+:root { --studio-ease: cubic-bezier(.22,1,.36,1); --studio-focus: #c8a58a; }
+:is(a,button,input,select,textarea):focus-visible { outline: 2px solid var(--studio-focus) !important; outline-offset: 5px; }
+.archive-card .archive-copy, .feature-copy { min-width: 0; }
+.archive-copy h2, .archive-copy h3, .feature-copy h2, .feature-copy h3 { text-wrap: balance; }
+.archive-copy p:not(.kicker), .feature-copy p:not(.kicker), .corporate-project-detail .summary, .corporate-project-detail .portfolio-story p { max-width: 68ch; line-height: 1.65; overflow-wrap: break-word; }
+.corporate-project-detail .portfolio-story h2 { text-wrap: balance; }
+.corporate-project-detail .portfolio-story { scroll-margin-top: 110px; }
+.archive-card:focus-within .archive-image, .project-feature:focus-within .feature-img { outline: 1px solid var(--studio-focus); outline-offset: 3px; }
+.archive-filters { flex-wrap: wrap; }
+.archive-filters button, .archive-copy .button, .detail-header-actions a { min-height: 44px; }
+@media (hover:hover) and (pointer:fine) {
+ .archive-image img { transition: transform 500ms var(--studio-ease); }
+ .archive-card:hover .archive-image img { transform: scale(1.025); }
+ .archive-copy .button { transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease; }
+}
+@media (max-width: 600px) {
+ .archive-copy p:not(.kicker), .feature-copy p:not(.kicker), .corporate-project-detail .portfolio-story p { font-size: max(15px, 1em); line-height: 1.65; }
+ .archive-filters { gap: 8px; }
+ .archive-filters button { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto !important; }
+ .archive-image img, .feature-img img, .archive-copy .button, .nav a { transition: none !important; }
+ .archive-card:hover .archive-image img, .feature-img:hover img { transform: none !important; }
+}
