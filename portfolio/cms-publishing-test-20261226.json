@@ -1,0 +1,26 @@
+{
+  "title": "CMS Publishing Test (Do Not Merge)",
+  "slug": "cms-publishing-test-20261226",
+  "category": "architecture",
+  "type": "Temporary workflow test",
+  "label": "TEST ONLY / DO NOT MERGE",
+  "service": "CMS publishing integration test",
+  "description": "Temporary verification of the dual-site CMS publishing workflow. This is not a real portfolio project and must not be merged.",
+  "sections": [
+    {
+      "heading": "Test only",
+      "body": "Confirm that both destinations create separate pull requests from a single upload without updating either live website."
+    }
+  ],
+  "media": [
+    {
+      "image": "assets/cms-publishing-test-20261226-1.webp",
+      "label": "Disposable workflow test image",
+      "alt": "Test-only card for the CARDAH CMS publishing integration.",
+      "width": 800,
+      "height": 450
+    }
+  ],
+  "featured": false,
+  "publishedAt": "2026-12-26T14:53:36.352Z"
+}

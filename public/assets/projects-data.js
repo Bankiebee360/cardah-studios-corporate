@@ -1,5 +1,27 @@
 window.CARDAH_PROJECTS = [
   {
+    "title": "CMS Publishing Test (Do Not Merge)",
+    "slug": "cms-publishing-test-20261226",
+    "type": "Temporary workflow test",
+    "category": "architecture",
+    "label": "TEST ONLY / DO NOT MERGE",
+    "image": "assets/cms-publishing-test-20261226-1.webp",
+    "imageAlt": "Test-only card for the CARDAH CMS publishing integration.",
+    "views": [
+      {
+        "label": "Disposable workflow test image",
+        "image": "assets/cms-publishing-test-20261226-1.webp",
+        "alt": "Test-only card for the CARDAH CMS publishing integration."
+      }
+    ],
+    "service": "CMS publishing integration test",
+    "description": "Temporary verification of the dual-site CMS publishing workflow. This is not a real portfolio project and must not be merged.",
+    "publishedAt": "2026-12-26T14:53:36.352Z",
+    "sortOrder": 24,
+    "displayOrder": 24,
+    "portfolioManaged": true
+  },
+  {
     "title": "Hotel Courenne",
     "slug": "hotel-courenne",
     "type": "Waterfront hospitality architecture",
