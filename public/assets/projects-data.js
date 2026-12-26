@@ -1,5 +1,62 @@
 window.CARDAH_PROJECTS = [
   {
+    "title": "Hotel Courenne",
+    "slug": "hotel-courenne",
+    "type": "Waterfront hospitality architecture",
+    "category": "architecture",
+    "label": "HOSPITALITY ARCHITECTURE / 3D VISUALIZATION",
+    "image": "assets/hotel-courenne-1.webp",
+    "imageAlt": "Elevated view between stepped guest-room buildings looking over the landscaped courtyard and waterfront at sunset",
+    "views": [
+      {
+        "label": "WATERFRONT / AERIAL OVERVIEW",
+        "image": "assets/hotel-courenne-1.webp",
+        "alt": "Elevated view between stepped guest-room buildings looking over the landscaped courtyard and waterfront at sunset"
+      },
+      {
+        "label": "CENTRAL POOL / COURTYARD PERSPECTIVE",
+        "image": "assets/hotel-courenne-3.webp",
+        "alt": "Central blue pool and shaded timber deck enclosed by contemporary guest-room wings"
+      },
+      {
+        "label": "GUEST-ROOM FAÇADE / BALCONIES",
+        "image": "assets/hotel-courenne-2.webp",
+        "alt": "Repeating recessed balconies and pale projecting façades overlooking the landscaped pool courtyard"
+      },
+      {
+        "label": "GUEST TERRACE / COURTYARD VIEW",
+        "image": "assets/hotel-courenne-4.webp",
+        "alt": "View from a guest terrace across a landscaped courtyard with guest rooms and a timber walkway"
+      },
+      {
+        "label": "LANDSCAPE / POOL TERRACE",
+        "image": "assets/hotel-courenne-5.webp",
+        "alt": "Landscaped pool terrace with tropical plants, white loungers and warm timber decking"
+      },
+      {
+        "label": "POOL COURT / ARCHITECTURAL AXIS",
+        "image": "assets/hotel-courenne-7.webp",
+        "alt": "Pool-level view along the courtyard axis between guest-room wings and a shaded central pavilion"
+      },
+      {
+        "label": "WATERFRONT / SUNSET EXPERIENCE",
+        "image": "assets/hotel-courenne-6.webp",
+        "alt": "Blue mosaic pool beside timber decking, sun loungers and water reflecting the sunset"
+      },
+      {
+        "label": "MATERIAL PALETTE / FINISHES",
+        "image": "assets/hotel-courenne-8.webp",
+        "alt": "Material board with tinted glass, pale textured plaster, concrete, blue mosaic tile, timber and woven neutral fabric"
+      }
+    ],
+    "service": "Architectural Design & 3D Visualization",
+    "description": "Hotel Courenne explores a contemporary waterfront hospitality experience, where stepped guest-room volumes frame a landscaped central courtyard and swimming pool. Private balconies, shaded timber decks and tropical planting connect the architecture to the water, while a restrained palette of warm neutrals, glass and blue mosaic creates a sense of relaxed refinement.",
+    "publishedAt": "2026-12-26T09:00:00+01:00",
+    "sortOrder": 23,
+    "displayOrder": 23,
+    "portfolioManaged": true
+  },
+  {
     "title": "The Atelier Workspace",
     "slug": "atelier-workspace",
     "publishedAt": "2026-10-26T09:50:00+01:00",
@@ -929,4 +986,3 @@ window.CARDAH_PROJECTS = [
     "description": "A two-storey residence with tall glazing set into a deep façade recess, a sheltered balcony and warm brick framing the entrance. Daylight and dusk renders show how light changes the façade, while the axonometric and plans explain the layout."
   }
 ];
-

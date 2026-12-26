@@ -1,0 +1,26 @@
+{
+  "title": "Hotel Courenne",
+  "slug": "hotel-courenne",
+  "category": "architecture",
+  "type": "Waterfront hospitality architecture",
+  "label": "HOSPITALITY ARCHITECTURE / 3D VISUALIZATION",
+  "service": "Architectural Design & 3D Visualization",
+  "description": "Hotel Courenne explores a contemporary waterfront hospitality experience, where stepped guest-room volumes frame a landscaped central courtyard and swimming pool. Private balconies, shaded timber decks and tropical planting connect the architecture to the water, while a restrained palette of warm neutrals, glass and blue mosaic creates a sense of relaxed refinement.",
+  "sections": [
+    {"heading":"Design concept","body":"The design organizes the hotel around a shared outdoor axis, allowing the guest-room blocks to define a sheltered social space while opening views toward the waterfront. Repeated projecting rooflines and recessed balconies give the façades a measured rhythm, balanced by generous glazing."},
+    {"heading":"Guest experience","body":"The pool court is conceived as an extension of the hospitality experience: timber decking, sun loungers, umbrellas and planted edges create distinct settings for relaxation, circulation and gathering. Elevated terraces offer quieter perspectives across the courtyard and toward the water."},
+    {"heading":"Material expression","body":"Warm timber, pale textured surfaces, concrete, tinted glazing and blue mosaic tiles establish a tactile and contemporary material language. The palette is complemented by soft neutral fabrics and lush landscaping, allowing the shifting daylight and reflections to become part of the experience."}
+  ],
+  "featured": true,
+  "publishedAt": "2026-12-26T09:00:00+01:00",
+  "media": [
+    {"image":"assets/hotel-courenne-1.webp","label":"WATERFRONT / AERIAL OVERVIEW","alt":"Elevated view between stepped guest-room buildings looking over the landscaped courtyard and waterfront at sunset","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-3.webp","label":"CENTRAL POOL / COURTYARD PERSPECTIVE","alt":"Central blue pool and shaded timber deck enclosed by contemporary guest-room wings","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-2.webp","label":"GUEST-ROOM FAÇADE / BALCONIES","alt":"Repeating recessed balconies and pale projecting façades overlooking the landscaped pool courtyard","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-4.webp","label":"GUEST TERRACE / COURTYARD VIEW","alt":"View from a guest terrace across a landscaped courtyard with guest rooms and a timber walkway","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-5.webp","label":"LANDSCAPE / POOL TERRACE","alt":"Landscaped pool terrace with tropical plants, white loungers and warm timber decking","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-7.webp","label":"POOL COURT / ARCHITECTURAL AXIS","alt":"Pool-level view along the courtyard axis between guest-room wings and a shaded central pavilion","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-6.webp","label":"WATERFRONT / SUNSET EXPERIENCE","alt":"Blue mosaic pool beside timber decking, sun loungers and water reflecting the sunset","width":1536,"height":864},
+    {"image":"assets/hotel-courenne-8.webp","label":"MATERIAL PALETTE / FINISHES","alt":"Material board with tinted glass, pale textured plaster, concrete, blue mosaic tile, timber and woven neutral fabric","width":864,"height":1536}
+  ]
+}
