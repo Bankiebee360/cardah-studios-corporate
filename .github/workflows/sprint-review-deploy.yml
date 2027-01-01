@@ -1,0 +1,51 @@
+name: Corporate sprint review deployment
+on:
+  push:
+    branches: ['sprint/20261227-enquiry-intake']
+    paths: ['.github/workflows/sprint-review-deploy.yml', 'worker.js', 'cms-enquiry.mjs', 'public/start-project.html', 'wrangler.review.jsonc', 'tests/**', 'package.json']
+permissions:
+  contents: read
+concurrency:
+  group: corporate-sprint-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'Bankiebee360/cardah-studios-corporate' && github.ref == 'refs/heads/sprint/20261227-enquiry-intake'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Assert isolated review target
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { readFileSync } from 'node:fs';
+          const c=JSON.parse(readFileSync('wrangler.review.jsonc','utf8'));
+          assert.equal(c.name,'cardah-studios-corporate-review');
+          assert.equal(c.route,undefined);
+          assert.equal(c.routes,undefined);
+          assert.equal(c.env,undefined);
+          assert.equal(c.vars.ENQUIRY_DESTINATION,'cms-preview');
+          assert.equal(c.vars.ENQUIRY_REVIEW_MODE,'true');
+          assert.equal(c.vars.CMS_URL,'https://cardah-cms-dashboard-preview.boluafolabi360.workers.dev');
+          assert.deepEqual(c.services,[{binding:'CMS_API',service:'cardah-cms-api-preview'}]);
+          JS
+      - run: npm test
+      - run: npm install --no-audit --no-fund
+      - run: npm run deploy:review -- --dry-run
+      - name: Deploy review only, retaining dashboard variables and secrets
+        env:
+          CLOUDFLARE_ACCOUNT_ID: bf09a3fff8f80b0ee3a5e27678d207fb
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_REVIEW_API_TOKEN }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          npm run deploy:review -- --keep-vars
+      - name: Verify hosted form
+        run: |
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --max-time 20 https://cardah-studios-corporate-review.boluafolabi360.workers.dev/start-project.html --output "$RUNNER_TEMP/review.html"
+          grep -q 'Idempotency-Key' "$RUNNER_TEMP/review.html"
+          grep -q 'id="start-form"' "$RUNNER_TEMP/review.html"
