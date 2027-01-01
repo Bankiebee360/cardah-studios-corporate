@@ -1,1 +1,12 @@
-{"private":true,"scripts":{"deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
+{
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/enquiry-intake.test.mjs",
+    "deploy:review": "wrangler deploy --config wrangler.review.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "type": "module"
+}
